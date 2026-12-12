@@ -2,7 +2,8 @@
 
 A small collaborative document editor in the spirit of Google Docs. You can write rich text, import files, share documents with other users as editor or viewer, and roll back to earlier saved versions. It runs as one Node.js process with a SQLite file for storage.
 
-Live URL: <LIVE_URL>
+Live URL: https://dineshsatti90.github.io/ajaia-doc-editor/ (GitHub Pages, runs in the browser)
+Source code: https://github.com/Dineshsatti90/ajaia-doc-editor
 
 ## Features
 
@@ -71,6 +72,8 @@ BASE=http://localhost:3000 ./scripts/e2e-curl.sh
 ~~~
 
 ## Deploy
+
+GitHub Pages: the `docs/` folder is a static build of the same frontend. `docs/demo-api.js` answers the `/api/*` calls in the browser and stores data in localStorage, so it needs no server. Enable Pages from `main` and `/docs`. Data stays in each visitor's browser; to reset it, run `ajaiaDemoReset()` in the browser console.
 
 Render: push the repo to GitHub, then in Render choose New > Blueprint and select the repo. `render.yaml` sets the build command, start command, Node version, and health check (`/api/health`). On the free plan the disk is ephemeral, so the database resets to the seed data on each deploy or restart. To keep data, attach a disk and set `DB_PATH` to a path on it (see the comment in `render.yaml`).
 

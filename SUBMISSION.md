@@ -2,7 +2,8 @@
 
 Candidate: Satya Dineswara Reddy Satti (Dinesh)
 
-- Live URL: <LIVE_URL>
+- Live URL: https://dineshsatti90.github.io/ajaia-doc-editor/ (GitHub Pages, runs in the browser)
+- Source code: https://github.com/Dineshsatti90/ajaia-doc-editor
 - Walkthrough video: <VIDEO_URL>
 
 ## Demo accounts
