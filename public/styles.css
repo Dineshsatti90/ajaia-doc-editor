@@ -74,13 +74,13 @@ code { background: #eef0f4; padding: 1px 4px; border-radius: 4px; }
 .toolbar button.on { background: var(--accent-weak); border-color: #c9d6fb; }
 .toolbar select { border-color: var(--border); }
 .toolbar.disabled { opacity: .45; pointer-events: none; }
-.editor { min-height: 60vh; background: var(--panel); border: 1px solid var(--border); border-radius: 0 0 8px 8px; padding: 28px 40px; line-height: 1.6; font-size: 15.5px; outline: none; }
-.editor:focus { border-color: #b8c7f5; }
-.editor h1 { font-size: 1.8em; margin: .5em 0 .3em; }
-.editor h2 { font-size: 1.4em; margin: .6em 0 .3em; }
-.editor h3 { font-size: 1.15em; margin: .6em 0 .3em; }
-.editor p { margin: .4em 0; }
-.editor.readonly { background: #fbfbfc; }
+div.editor { min-height: 60vh; background: var(--panel); border: 1px solid var(--border); border-radius: 0 0 8px 8px; padding: 28px 40px; line-height: 1.6; font-size: 15.5px; outline: none; }
+div.editor:focus { border-color: #b8c7f5; }
+div.editor h1 { font-size: 1.8em; margin: .5em 0 .3em; }
+div.editor h2 { font-size: 1.4em; margin: .6em 0 .3em; }
+div.editor h3 { font-size: 1.15em; margin: .6em 0 .3em; }
+div.editor p { margin: .4em 0; }
+div.editor.readonly { background: #fbfbfc; }
 
 dialog { border: 1px solid var(--border); border-radius: 12px; padding: 22px; width: 460px; max-width: 94vw; }
 dialog::backdrop { background: rgba(20, 25, 35, .35); }
