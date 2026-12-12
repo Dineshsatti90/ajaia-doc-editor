@@ -1,0 +1,21 @@
+# Render Blueprint: New > Blueprint, point at this repo, Apply.
+services:
+  - type: web
+    name: ajaia-doc-editor
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_PATH
+        value: ./data/app.db
+    # The free plan has an ephemeral disk: the SQLite file resets on every deploy/restart
+    # and the demo data is re-seeded. For durable data on a paid plan, add:
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and set DB_PATH=/var/data/app.db

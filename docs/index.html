@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajaia Docs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="login" hidden>
+    <div class="login-card">
+      <h1 class="brand">Ajaia Docs</h1>
+      <p class="muted">Sign in to create, edit, and share documents.</p>
+      <p class="muted small">Browser demo: your documents are saved in this browser only.</p>
+      <form id="login-form">
+        <label>Email <input id="login-email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="btn primary">Sign in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <div id="demo-login" class="demo-login">
+        <p class="muted small">Demo accounts (password <code>demo1234</code>), one click:</p>
+        <div id="demo-buttons" class="demo-buttons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" class="app" hidden>
+    <header class="topbar">
+      <span class="brand">Ajaia Docs</span>
+      <div class="topbar-right">
+        <label class="switcher small">Demo user
+          <select id="user-switcher" aria-label="Switch demo user"></select>
+        </label>
+        <span id="current-user" class="user-chip"></span>
+        <button id="logout-btn" class="btn ghost">Log out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-actions">
+          <button id="new-doc-btn" class="btn primary">+ New document</button>
+          <button id="upload-btn" class="btn">Upload file</button>
+        </div>
+        <p class="hint small">Upload .txt, .md, or .docx (max 2 MB)</p>
+        <h2 class="section-title">Owned by me</h2>
+        <ul id="owned-list" class="doc-list"></ul>
+        <h2 class="section-title">Shared with me</h2>
+        <ul id="shared-list" class="doc-list"></ul>
+      </aside>
+
+      <main class="main">
+        <div id="empty-state" class="empty">
+          <h2>No document open</h2>
+          <p class="muted">Pick a document on the left, create a new one, or upload a file.</p>
+        </div>
+
+        <div id="editor-view" hidden>
+          <div class="doc-header">
+            <input id="doc-title" class="doc-title" maxlength="200" aria-label="Document title">
+            <div class="doc-actions">
+              <span id="save-status" class="save-status small"></span>
+              <button id="save-btn" class="btn primary">Save</button>
+              <button id="history-btn" class="btn">History</button>
+              <select id="export-select" class="btn" aria-label="Export">
+                <option value="">Export...</option>
+                <option value="md">Markdown (.md)</option>
+                <option value="html">HTML (.html)</option>
+              </select>
+              <button id="share-btn" class="btn">Share</button>
+              <button id="delete-btn" class="btn danger">Delete</button>
+            </div>
+          </div>
+          <p id="doc-meta" class="doc-meta small"></p>
+          <div id="readonly-banner" class="banner" hidden></div>
+
+          <div id="toolbar" class="toolbar" role="toolbar" aria-label="Formatting">
+            <select id="block-select" aria-label="Text style">
+              <option value="p">Normal</option>
+              <option value="h1">Heading 1</option>
+              <option value="h2">Heading 2</option>
+              <option value="h3">Heading 3</option>
+            </select>
+            <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+            <button data-cmd="insertUnorderedList" title="Bulleted list">&bull; List</button>
+            <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+          </div>
+          <div id="editor" class="editor" spellcheck="true"></div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Upload dialog -->
+  <dialog id="upload-dialog">
+    <form method="dialog" id="upload-form">
+      <h2>Upload a file</h2>
+      <p class="banner info">Supported file types: <strong>.txt, .md, .docx</strong>. Maximum size: <strong>2 MB</strong>.
+        The file becomes a new document you own.</p>
+      <input id="upload-input" type="file" accept=".txt,.md,.docx">
+      <p id="upload-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+        <button id="upload-submit" class="btn primary" type="button">Upload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Share dialog -->
+  <dialog id="share-dialog">
+    <form method="dialog">
+      <h2>Share "<span id="share-doc-title"></span>"</h2>
+      <ul id="share-list" class="share-list"></ul>
+      <div class="share-add">
+        <select id="share-user" aria-label="User"></select>
+        <select id="share-role" aria-label="Role">
+          <option value="editor">Editor</option>
+          <option value="viewer">Viewer</option>
+        </select>
+        <button id="share-add-btn" class="btn primary" type="button">Share</button>
+      </div>
+      <p class="muted small">Editors can edit and save. Viewers can only read. Only you can delete or change sharing.</p>
+      <p id="share-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button value="close" class="btn">Done</button></div>
+    </form>
+  </dialog>
+
+  <!-- History dialog -->
+  <dialog id="history-dialog">
+    <form method="dialog">
+      <h2>Version history</h2>
+      <p class="muted small">The last 10 saved snapshots. A snapshot is taken on Save, on import, and before a restore.</p>
+      <ul id="history-list" class="history-list"></ul>
+      <div class="dialog-actions"><button value="close" class="btn">Close</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="mammoth.browser.min.js"></script>
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
